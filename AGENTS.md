@@ -18,8 +18,8 @@ Single-page static marketing site for "Polarisound" (nanoceramic window tint / s
 ## Stack quirks
 
 - Tailwind via CDN (`https://cdn.tailwindcss.com`) with runtime config in `js/tailwind.config.js` (custom palette: `noir`, `carbon`, `graphite`, `gold`, `gold-light`, `cream`; fonts `Montserrat` for display + `Inter` for body).
-- Brand aesthetic (from owner's reference flyer): black + gold, heavy italic uppercase headings, gold gradient pills/buttons, gold ribbon streaks in hero and contact corners.
-- Custom CSS in `css/styles.css`: `glass`, `gold-gradient`, `hero-overlay`, `whatsapp-float`, `section-divider`, `scroll-reveal` (+ `is-visible`), `btn-gold` (gold gradient pill button), `gold-pill` (highlighted headline word), `num` (upright Montserrat 900 for prices/phone), `icon-ring` (gold circle outline icon), `frame` (gold 1px card border), `ribbon` (corner gold streaks).
+- Brand aesthetic (from owner's reference flyer): black + gold, heavy italic uppercase headings, gold gradient buttons; accents are subtle (soft gold glow `.soft-glow`, thin `.gold-hairline` divider) — no thick decorative ribbons.
+- Custom CSS in `css/styles.css`: `glass`, `gold-gradient`, `hero-overlay`, `whatsapp-float`, `section-divider`, `scroll-reveal` (+ `is-visible`), `btn-gold` (gold gradient button), `num` (upright Montserrat 900 for prices/phone), `icon-ring` (gold circle outline icon), `frame` (gold 1px card border), `soft-glow` (subtle radial gold glow), `gold-hairline` (56px thin divider line).
 - `h1.font-display, h2.font-display` get `900 italic uppercase` from a CSS rule — do not re-add those utilities per heading.
 - All JS lives in `js/main.js`: mobile menu toggle, lightbox open/close, scroll-reveal via `IntersectionObserver` with stagger delay `(index % 3) * 150ms`. Reveal elements start at `opacity: 0` — screenshots need `is-visible` forced or real scrolling.
 - WhatsApp CTAs point to `https://wa.me/573145511685` with prefilled quote text (`?text=...`).
