@@ -92,3 +92,21 @@ h1.font-display, h2.font-display {
   width: 56px; height: 1px; margin: 0 auto 1.25rem;
   background: linear-gradient(90deg, transparent, #C9A961, transparent);
 }
+
+/* ===== Mobile-first (solo afecta < 640px / < 768px; escritorio intacto) ===== */
+/* Altura real del viewport en móviles: evita el salto por la barra de direcciones */
+.hero-section { min-height: 100vh; }
+@supports (min-height: 100svh) { .hero-section { min-height: 100svh; } }
+
+/* El corte diagonal se corre a la derecha para que el texto quede sobre fondo oscuro */
+@media (max-width: 639px) {
+  .hero-split { clip-path: polygon(68% 0, 100% 0, 100% 100%, 50% 100%) !important; }
+  .hero-split-line { clip-path: polygon(68% 0, calc(68% + 2px) 0, calc(50% + 2px) 100%, 50% 100%) !important; }
+}
+
+/* En pantallas táctiles no hay hover: las etiquetas de la galería siempre visibles */
+@media (max-width: 767px) {
+  .cursor-zoom-in > div.opacity-0 { opacity: 1; }
+  .scroll-reveal { transform: translateY(40px); }
+  .scroll-reveal.is-visible { transform: translateY(0); }
+}

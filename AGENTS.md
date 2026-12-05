@@ -24,6 +24,13 @@ Single-page static marketing site for "Polarisound" (nanoceramic window tint / s
 - All JS lives in `js/main.js`: mobile menu toggle, lightbox open/close, scroll-reveal via `IntersectionObserver` with stagger delay `(index % 3) * 150ms`. Reveal elements start at `opacity: 0` — screenshots need `is-visible` forced or real scrolling.
 - WhatsApp CTAs point to `https://wa.me/573145511685` with prefilled quote text (`?text=...`).
 
+## Responsive / mobile-first
+
+- The site was made mobile-first **without touching desktop**: every adjustment is a `sm:`/`md:`/`lg:` variant or a `max-width` media query, so anything ≥640px renders exactly as before. When editing, never change base (unprefixed) values that already look right on desktop — add a prefixed variant instead.
+- Typical patterns in `index.html`: sections `py-16 sm:py-24 lg:py-32`, cards `p-6 sm:p-8 lg:p-10`, section headers `mb-10 sm:mb-16`, eyebrows `tracking-[0.15em] sm:tracking-[0.3em]`, `h2` `text-2xl sm:text-3xl lg:text-*`, hero `px-5 sm:px-8` + full-width CTAs on mobile, hero text capped `max-w-[17ch]`/`max-w-[34ch]` on mobile.
+- Mobile-only CSS at the end of `css/styles.css`: `.hero-section` (`min-height: 100svh` so the hero doesn't jump with the mobile URL bar), `.hero-split`/`.hero-split-line` (shifts the diagonal photo split right below 640px — the line keeps its 2px `calc(...)` offset, don't remove it or the gold band covers the photo), gallery captions always visible below 768px (no hover on touch), lighter `scroll-reveal` translate on mobile.
+- Verified at 375–390px: no horizontal overflow, hamburger menu works, gallery lazy-loads. To re-check mobile, temporarily open an HTML file with an `<iframe src="index.html" style="width:390px;height:844px">` (media queries follow the iframe viewport) and delete it afterwards.
+
 ## Conventions / gotchas
 
 - Sections use anchor ids: `servicios`, `beneficios`, `galeria`, `precios`, `contacto` (plus navbar/footer links).
